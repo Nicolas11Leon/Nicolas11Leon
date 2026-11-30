@@ -1,36 +1,49 @@
 #!/usr/bin/env python3
 """Genera las tarjetas SVG del perfil (stats, lenguajes y racha).
 
-Solo habla con api.github.com y usa la biblioteca estandar: no depende de
-servicios ni acciones de terceros. El token llega por la variable GH_TOKEN.
-Con un token de permiso `read:user` la API incluye la actividad privada en el
-calendario de contribuciones (si el ajuste "Private contributions" esta activo).
+Solo usa la biblioteca estandar y habla unicamente con api.github.com: no
+depende de servicios ni acciones de terceros. El diseno (tema tokyonight) vive
+en scripts/templates/*.svg.tmpl; este script solo rellena los datos.
+El token llega por GH_TOKEN. Con permiso `read:user` el calendario incluye la
+actividad privada (si "Private contributions" esta activo en el perfil).
 
 Uso: GH_TOKEN=... python3 scripts/generate_stats.py <usuario> <directorio_salida>
 """
 import datetime as dt
 import json
 import os
+import pathlib
 import sys
 import urllib.request
 from xml.sax.saxutils import escape
 
 API = "https://api.github.com/graphql"
-
-# Tema tokyonight (mismos colores que las tarjetas anteriores).
-BG, TITLE, TEXT, ICON, MUTED = "#1a1b27", "#70a5fd", "#38bdae", "#bf91f3", "#a9b1d6"
-FONT = "Segoe UI, Ubuntu, Helvetica, Arial, sans-serif"
+TEMPLATES = pathlib.Path(__file__).parent / "templates"
 TOP_LANGS = 6
+BAR_WIDTH = 370  # ancho de la barra de lenguajes en la plantilla
 
-QUERY = """
+# Mediana y peso de cada metrica en el calculo del rango (algoritmo de
+# github-readme-stats): rango = 1 - sum(peso_i * cdf(valor_i / mediana_i)) / sum(pesos).
+COMMITS_MEDIAN, COMMITS_W = 250, 2
+PRS_MEDIAN, PRS_W = 50, 3
+ISSUES_MEDIAN, ISSUES_W = 25, 1
+REVIEWS_MEDIAN, REVIEWS_W = 2, 1
+STARS_MEDIAN, STARS_W = 50, 4
+FOLLOWERS_MEDIAN, FOLLOWERS_W = 10, 1
+THRESHOLDS = (1, 12.5, 25, 37.5, 50, 62.5, 75, 87.5, 100)
+LEVELS = ("S", "A+", "A", "A-", "B+", "B", "B-", "C+", "C")
+RANK_CIRCLE_LENGTH = 251.32741228718345  # 2*pi*r con r = 40 (circulo de la plantilla)
+
+DAYS = "date contributionCount"
+PROFILE_QUERY = """
 query($login: String!, $from: DateTime!, $to: DateTime!) {
   user(login: $login) {
-    name
+    name login createdAt
     followers { totalCount }
     pullRequests { totalCount }
     issues { totalCount }
+    repositoriesContributedTo(first: 1, contributionTypes: [COMMIT, ISSUE, PULL_REQUEST, REPOSITORY]) { totalCount }
     repositories(ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC, first: 100) {
-      totalCount
       nodes {
         stargazerCount
         languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
@@ -42,29 +55,18 @@ query($login: String!, $from: DateTime!, $to: DateTime!) {
       totalCommitContributions
       restrictedContributionsCount
       totalPullRequestReviewContributions
-      contributionCalendar {
-        totalContributions
-        weeks { contributionDays { date contributionCount } }
-      }
+      contributionYears
     }
   }
 }
 """
 
 
-def fetch(login: str, token: str) -> dict:
-    now = dt.datetime.now(dt.timezone.utc)
-    variables = {
-        "login": login,
-        "from": (now - dt.timedelta(days=364)).strftime("%Y-%m-%dT00:00:00Z"),
-        "to": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
-    }
+def graphql(query: str, variables: dict, token: str) -> dict:
     req = urllib.request.Request(
-        API,
-        data=json.dumps({"query": QUERY, "variables": variables}).encode(),
+        API, data=json.dumps({"query": query, "variables": variables}).encode(),
         headers={"Authorization": f"bearer {token}", "Content-Type": "application/json",
-                 "User-Agent": "profile-stats-generator"},
-    )
+                 "User-Agent": "profile-stats-generator"})
     with urllib.request.urlopen(req, timeout=60) as resp:
         payload = json.load(resp)
     if payload.get("errors") or not payload.get("data", {}).get("user"):
@@ -72,105 +74,145 @@ def fetch(login: str, token: str) -> dict:
     return payload["data"]["user"]
 
 
+def fetch_days(login: str, years: list, token: str) -> list:
+    """Todos los dias con contribuciones, un calendario por anio (limite de la API)."""
+    fields = "".join(
+        f'y{y}: contributionsCollection(from: "{y}-01-01T00:00:00Z", to: "{y}-12-31T23:59:59Z") '
+        f"{{ contributionCalendar {{ weeks {{ contributionDays {{ {DAYS} }} }} }} }}\n"
+        for y in years)
+    user = graphql("query($login: String!) { user(login: $login) { " + fields + " } }",
+                   {"login": login}, token)
+    today = dt.datetime.now(dt.timezone.utc).date().isoformat()
+    days = [d for y in years for w in user[f"y{y}"]["contributionCalendar"]["weeks"]
+            for d in w["contributionDays"] if d["date"] <= today]  # sin dias futuros
+    return sorted(days, key=lambda d: d["date"])
+
+
 def streaks(days: list) -> tuple:
-    """Racha actual y mas larga (dias consecutivos con al menos una contribucion)."""
-    days = sorted(days, key=lambda d: d["date"])
-    longest = run = 0
-    for d in days:
-        run = run + 1 if d["contributionCount"] > 0 else 0
-        longest = max(longest, run)
-    current, idx = 0, len(days) - 1
-    if idx >= 0 and days[idx]["contributionCount"] == 0:
-        idx -= 1  # hoy aun puede no tener actividad: no corta la racha
-    while idx >= 0 and days[idx]["contributionCount"] > 0:
-        current += 1
-        idx -= 1
-    return current, longest
+    """((racha_actual, inicio, fin), (racha_maxima, inicio, fin)) en dias consecutivos."""
+    best, run_start, run = (0, None, None), None, 0
+    for i, d in enumerate(days):
+        if d["contributionCount"] > 0:
+            run_start = run_start or d["date"]
+            run += 1
+            if run > best[0]:
+                best = (run, run_start, d["date"])
+        else:
+            run_start, run = None, 0
+    i = len(days) - 1
+    if i >= 0 and days[i]["contributionCount"] == 0:
+        i -= 1  # hoy aun puede no tener actividad: no corta la racha
+    end = days[i]["date"] if i >= 0 else None
+    cur = 0
+    while i >= 0 and days[i]["contributionCount"] > 0:
+        cur += 1
+        i -= 1
+    start = days[i + 1]["date"] if cur else None
+    return (cur, start, end), best
 
 
-def card(width: int, height: int, title: str, body: str) -> str:
-    return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
-        f'viewBox="0 0 {width} {height}" role="img" aria-label="{escape(title)}">'
-        f'<rect width="{width}" height="{height}" rx="10" fill="{BG}"/>'
-        f'<text x="25" y="35" font-family="{FONT}" font-size="18" font-weight="600" '
-        f'fill="{TITLE}">{escape(title)}</text>{body}</svg>\n'
-    )
+def rank(commits, prs, issues, reviews, stars, followers) -> tuple:
+    """Devuelve (nivel, percentil). Menor percentil = mejor rango."""
+    expo = lambda x: 1 - 2 ** -x          # CDF exponencial de mediana 1
+    lognorm = lambda x: x / (1 + x)        # aproximacion de la CDF log-normal
+    total_w = COMMITS_W + PRS_W + ISSUES_W + REVIEWS_W + STARS_W + FOLLOWERS_W
+    score = (COMMITS_W * expo(commits / COMMITS_MEDIAN) + PRS_W * expo(prs / PRS_MEDIAN)
+             + ISSUES_W * expo(issues / ISSUES_MEDIAN) + REVIEWS_W * expo(reviews / REVIEWS_MEDIAN)
+             + STARS_W * lognorm(stars / STARS_MEDIAN)
+             + FOLLOWERS_W * lognorm(followers / FOLLOWERS_MEDIAN)) / total_w
+    percentile = (1 - score) * 100
+    level = next(lv for lv, th in zip(LEVELS, THRESHOLDS) if percentile <= th)
+    return level, percentile
 
 
-def stats_card(user: dict) -> str:
-    cc = user["contributionsCollection"]
+def fill(name: str, values: dict) -> str:
+    svg = (TEMPLATES / f"{name}.svg.tmpl").read_text(encoding="utf-8")
+    for key, value in values.items():
+        svg = svg.replace("{{" + key + "}}", str(value))
+    if "{{" in svg or "<svg" not in svg or "went wrong" in svg:
+        raise SystemExit(f"{name}: plantilla sin rellenar o SVG invalido")
+    return svg
+
+
+def fmt_date(iso: str, today: dt.date) -> str:
+    d = dt.date.fromisoformat(iso)
+    base = f"{d.strftime('%b')} {d.day}"
+    return base if d.year == today.year else f"{base}, {d.year}"
+
+
+def stats_card(user: dict, commits: int, reviews: int) -> str:
     stars = sum(r["stargazerCount"] for r in user["repositories"]["nodes"])
-    rows = [
-        ("Contribuciones (12 meses)", cc["contributionCalendar"]["totalContributions"]),
-        ("Commits (12 meses)", cc["totalCommitContributions"] + cc["restrictedContributionsCount"]),
-        ("Pull requests", user["pullRequests"]["totalCount"]),
-        ("Issues", user["issues"]["totalCount"]),
-        ("Revisiones de codigo (12 meses)", cc["totalPullRequestReviewContributions"]),
-        ("Estrellas en repos publicos", stars),
-        ("Repositorios publicos", user["repositories"]["totalCount"]),
-    ]
-    body = "".join(
-        f'<text x="25" y="{68 + i * 22}" font-family="{FONT}" font-size="13" fill="{TEXT}">'
-        f'{escape(label)}</text>'
-        f'<text x="395" y="{68 + i * 22}" text-anchor="end" font-family="{FONT}" font-size="13" '
-        f'font-weight="700" fill="{MUTED}">{value:,}</text>'
-        for i, (label, value) in enumerate(rows)
-    )
-    return card(420, 68 + len(rows) * 22 + 6, f"Estadisticas de {user['name'] or 'GitHub'}", body)
+    prs, issues = user["pullRequests"]["totalCount"], user["issues"]["totalCount"]
+    contribs = user["repositoriesContributedTo"]["totalCount"]
+    level, percentile = rank(commits, prs, issues, reviews, stars, user["followers"]["totalCount"])
+    name = escape(user["name"] or user["login"])
+    return fill("stats", {
+        "NAME": name, "RANK": level, "OFFSET": f"{percentile / 100 * RANK_CIRCLE_LENGTH:.4f}",
+        "STARS": stars, "COMMITS": commits, "PRS": prs, "ISSUES": issues, "CONTRIBS": contribs,
+        "DESC": f"Total Stars Earned: {stars}, Total Commits (last year): {commits}, "
+                f"Total PRs: {prs}, Total Issues: {issues}, Contributed to: {contribs}"})
 
 
 def langs_card(user: dict) -> str:
     totals, colors = {}, {}
     for repo in user["repositories"]["nodes"]:
         for edge in repo["languages"]["edges"]:
-            name = edge["node"]["name"]
-            totals[name] = totals.get(name, 0) + edge["size"]
-            colors[name] = edge["node"]["color"] or "#8b949e"
+            lang = edge["node"]["name"]
+            totals[lang] = totals.get(lang, 0) + edge["size"]
+            colors[lang] = edge["node"]["color"] or "#858585"
     top = sorted(totals.items(), key=lambda kv: kv[1], reverse=True)[:TOP_LANGS]
     whole = sum(size for _, size in top) or 1
-    body, x = "", 25.0
-    for name, size in top:  # barra apilada
-        w = 370 * size / whole
-        body += f'<rect x="{x:.1f}" y="52" width="{w:.1f}" height="10" fill="{colors[name]}"/>'
+    bars, x = "", 0.0
+    for lang, size in top:
+        w = BAR_WIDTH * size / whole
+        bars += (f'\n  <rect\n    mask="url(#rect-mask)"\n    data-testid="lang-progress"\n    x="{x:.2f}"\n'
+                 f'    y="0"\n    width="{w:.2f}"\n    height="8"\n    fill="{colors[lang]}"\n  />\n')
         x += w
-    for i, (name, size) in enumerate(top):  # leyenda en dos columnas
-        cx, cy = 25 + (i % 2) * 190, 90 + (i // 2) * 24
-        body += (f'<circle cx="{cx + 5}" cy="{cy - 4}" r="5" fill="{colors[name]}"/>'
-                 f'<text x="{cx + 16}" y="{cy}" font-family="{FONT}" font-size="12" fill="{TEXT}">'
-                 f'{escape(name)} {100 * size / whole:.1f}%</text>')
-    return card(420, 90 + ((len(top) + 1) // 2) * 24 + 8, "Lenguajes mas usados", body)
+    rows = (TOP_LANGS + 1) // 2  # leyenda en dos columnas, rellenando primero la izquierda
+    legend = ""
+    for col in range(2):
+        legend += f'<g transform="translate({col * 150}, 0)">'
+        for r, (lang, size) in enumerate(top[col * rows:(col + 1) * rows]):
+            delay = 450 + (col * rows + r) * 150
+            legend += (f'<g transform="translate(0, {r * 25})">\n    <g class="stagger" style="animation-delay: {delay}ms">\n'
+                       f'<circle cx="5" cy="6" r="5" fill="{colors[lang]}" />\n'
+                       f"<text data-testid=\"lang-name\" x=\"15\" y=\"10\" class='lang-name'>\n"
+                       f"  {escape(lang)} {100 * size / whole:.2f}%\n</text>\n    </g>\n  </g>")
+        legend += "</g>"
+    return fill("top-langs", {"BARS": bars, "LEGEND": legend})
 
 
-def streak_card(user: dict) -> str:
-    cal = user["contributionsCollection"]["contributionCalendar"]
-    current, longest = streaks([d for w in cal["weeks"] for d in w["contributionDays"]])
-    cols = [(cal["totalContributions"], "Contribuciones (12 meses)"),
-            (current, "Racha actual (dias)"), (longest, "Racha mas larga (dias)")]
-    body = "".join(
-        f'<text x="{70 + i * 140}" y="85" text-anchor="middle" font-family="{FONT}" font-size="28" '
-        f'font-weight="700" fill="{ICON}">{value:,}</text>'
-        f'<text x="{70 + i * 140}" y="110" text-anchor="middle" font-family="{FONT}" font-size="11" '
-        f'fill="{TEXT}">{escape(label)}</text>'
-        for i, (value, label) in enumerate(cols)
-    )
-    return card(420, 135, "Racha de contribuciones", body)
+def streak_card(user: dict, days: list) -> str:
+    today = dt.datetime.now(dt.timezone.utc).date()
+    (cur, cs, ce), (best, bs, be) = streaks(days)
+    span = lambda a, b: f"{fmt_date(a, today)} - {fmt_date(b, today)}" if a else "-"
+    return fill("streak", {
+        "TOTAL": f"{sum(d['contributionCount'] for d in days):,}",
+        "TOTAL_RANGE": f"{fmt_date(user['createdAt'][:10], today)} - Present",
+        "CUR": cur, "CUR_RANGE": span(cs, ce), "LONG": best, "LONG_RANGE": span(bs, be)})
 
 
 def main() -> None:
-    login, out = sys.argv[1], sys.argv[2]
+    login, out = sys.argv[1], pathlib.Path(sys.argv[2])
     token = os.environ.get("GH_TOKEN")
     if not token:
         raise SystemExit("Falta GH_TOKEN")
-    user = fetch(login, token)
-    os.makedirs(out, exist_ok=True)
-    for name, svg in (("stats.svg", stats_card(user)), ("top-langs.svg", langs_card(user)),
-                      ("streak.svg", streak_card(user))):
-        if "<svg" not in svg or "went wrong" in svg:
-            raise SystemExit(f"{name} invalido")
-        with open(os.path.join(out, name), "w", encoding="utf-8") as fh:
-            fh.write(svg)
-        print("ok", name)
+    now = dt.datetime.now(dt.timezone.utc)
+    user = graphql(PROFILE_QUERY, {
+        "login": login, "from": (now - dt.timedelta(days=364)).strftime("%Y-%m-%dT00:00:00Z"),
+        "to": now.strftime("%Y-%m-%dT%H:%M:%SZ")}, token)
+    cc = user["contributionsCollection"]
+    days = fetch_days(login, cc["contributionYears"], token)
+    out.mkdir(parents=True, exist_ok=True)
+    cards = {
+        "stats.svg": stats_card(user, cc["totalCommitContributions"] + cc["restrictedContributionsCount"],
+                                cc["totalPullRequestReviewContributions"]),
+        "top-langs.svg": langs_card(user),
+        "streak.svg": streak_card(user, days),
+    }
+    for filename, svg in cards.items():
+        (out / filename).write_text(svg, encoding="utf-8")
+        print("ok", filename)
 
 
 if __name__ == "__main__":
