@@ -62,6 +62,21 @@ query($login: String!, $from: DateTime!, $to: DateTime!) {
 """
 
 
+def token_sees_private(token: str) -> bool:
+    """True si el token puede leer repos privados (permiso `repo` de un token classic).
+
+    Sin ese permiso, los totales de PRs e issues solo cuentan repos publicos y son
+    una cota inferior; la tarjeta lo marca con un "+". Los tokens de Actions no
+    exponen sus permisos en x-oauth-scopes, asi que cuentan como "sin acceso".
+    """
+    req = urllib.request.Request("https://api.github.com/rate_limit",
+                                 headers={"Authorization": f"bearer {token}",
+                                          "User-Agent": "profile-stats-generator"})
+    with urllib.request.urlopen(req, timeout=60) as resp:
+        scopes = [x.strip() for x in resp.headers.get("x-oauth-scopes", "").split(",")]
+    return "repo" in scopes
+
+
 def graphql(query: str, variables: dict, token: str) -> dict:
     req = urllib.request.Request(
         API, data=json.dumps({"query": query, "variables": variables}).encode(),
@@ -140,17 +155,19 @@ def fmt_date(iso: str, today: dt.date) -> str:
     return base if d.year == today.year else f"{base}, {d.year}"
 
 
-def stats_card(user: dict, commits: int, reviews: int) -> str:
+def stats_card(user: dict, commits: int, reviews: int, exact: bool) -> str:
     stars = sum(r["stargazerCount"] for r in user["repositories"]["nodes"])
     prs, issues = user["pullRequests"]["totalCount"], user["issues"]["totalCount"]
     contribs = user["repositoriesContributedTo"]["totalCount"]
     level, percentile = rank(commits, prs, issues, reviews, stars, user["followers"]["totalCount"])
     name = escape(user["name"] or user["login"])
+    mark = "" if exact else "+"  # cota inferior: no incluye repos privados
     return fill("stats", {
         "NAME": name, "RANK": level, "OFFSET": f"{percentile / 100 * RANK_CIRCLE_LENGTH:.4f}",
-        "STARS": stars, "COMMITS": commits, "PRS": prs, "ISSUES": issues, "CONTRIBS": contribs,
+        "STARS": stars, "COMMITS": commits, "PRS": f"{prs}{mark}", "ISSUES": f"{issues}{mark}",
+        "CONTRIBS": f"{contribs}{mark}",
         "DESC": f"Total Stars Earned: {stars}, Total Commits (last year): {commits}, "
-                f"Total PRs: {prs}, Total Issues: {issues}, Contributed to: {contribs}"})
+                f"Total PRs: {prs}{mark}, Total Issues: {issues}{mark}, Contributed to: {contribs}{mark}"})
 
 
 def langs_card(user: dict) -> str:
@@ -206,7 +223,7 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
     cards = {
         "stats.svg": stats_card(user, cc["totalCommitContributions"] + cc["restrictedContributionsCount"],
-                                cc["totalPullRequestReviewContributions"]),
+                                cc["totalPullRequestReviewContributions"], token_sees_private(token)),
         "top-langs.svg": langs_card(user),
         "streak.svg": streak_card(user, days),
     }
