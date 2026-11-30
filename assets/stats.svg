@@ -1,15 +1,1 @@
-
-    <svg width="576.5"  height="120" viewBox="0 0 576.5 120" fill="#1a1b27" xmlns="http://www.w3.org/2000/svg">
-    <style>
-    .text { font: 600 16px 'Segoe UI', Ubuntu, Sans-Serif; fill: #70a5fd }
-    .small { font: 600 12px 'Segoe UI', Ubuntu, Sans-Serif; fill: #38bdae }
-    .gray { fill: #858585 }
-    </style>
-    <rect x="0.5" y="0.5" width="575.5" height="99%" rx="4.5" fill="#1a1b27" stroke="#e4e2e2"/>
-    <text x="25" y="45" class="text">Something went wrong!</text>
-    <text data-testid="message" x="25" y="55" class="text small">
-      <tspan x="25" dy="18">Downtime due to GitHub API rate limiting</tspan>
-      <tspan x="25" dy="18" class="gray">You can deploy own instance or wait until public will be no longer limited</tspan>
-    </text>
-    </svg>
-  
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="228" viewBox="0 0 420 228" role="img" aria-label="Estadisticas de Nicolas Leon"><rect width="420" height="228" rx="10" fill="#1a1b27"/><text x="25" y="35" font-family="Segoe UI, Ubuntu, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#70a5fd">Estadisticas de Nicolas Leon</text><text x="25" y="68" font-family="Segoe UI, Ubuntu, Helvetica, Arial, sans-serif" font-size="13" fill="#38bdae">Contribuciones (12 meses)</text><text x="395" y="68" text-anchor="end" font-family="Segoe UI, Ubuntu, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#a9b1d6">3,077</text><text x="25" y="90" font-family="Segoe UI, Ubuntu, Helvetica, Arial, sans-serif" font-size="13" fill="#38bdae">Commits (12 meses)</text><text x="395" y="90" text-anchor="end" font-family="Segoe UI, Ubuntu, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#a9b1d6">2,537</text><text x="25" y="112" font-family="Segoe UI, Ubuntu, Helvetica, Arial, sans-serif" font-size="13" fill="#38bdae">Pull requests</text><text x="395" y="112" text-anchor="end" font-family="Segoe UI, Ubuntu, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#a9b1d6">339</text><text x="25" y="134" font-family="Segoe UI, Ubuntu, Helvetica, Arial, sans-serif" font-size="13" fill="#38bdae">Issues</text><text x="395" y="134" text-anchor="end" font-family="Segoe UI, Ubuntu, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#a9b1d6">190</text><text x="25" y="156" font-family="Segoe UI, Ubuntu, Helvetica, Arial, sans-serif" font-size="13" fill="#38bdae">Revisiones de codigo (12 meses)</text><text x="395" y="156" text-anchor="end" font-family="Segoe UI, Ubuntu, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#a9b1d6">0</text><text x="25" y="178" font-family="Segoe UI, Ubuntu, Helvetica, Arial, sans-serif" font-size="13" fill="#38bdae">Estrellas en repos publicos</text><text x="395" y="178" text-anchor="end" font-family="Segoe UI, Ubuntu, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#a9b1d6">16</text><text x="25" y="200" font-family="Segoe UI, Ubuntu, Helvetica, Arial, sans-serif" font-size="13" fill="#38bdae">Repositorios publicos</text><text x="395" y="200" text-anchor="end" font-family="Segoe UI, Ubuntu, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#a9b1d6">12</text></svg>

@@ -1,15 +1,1 @@
-
-    <svg width="576.5"  height="120" viewBox="0 0 576.5 120" fill="#1a1b27" xmlns="http://www.w3.org/2000/svg">
-    <style>
-    .text { font: 600 16px 'Segoe UI', Ubuntu, Sans-Serif; fill: #70a5fd }
-    .small { font: 600 12px 'Segoe UI', Ubuntu, Sans-Serif; fill: #38bdae }
-    .gray { fill: #858585 }
-    </style>
-    <rect x="0.5" y="0.5" width="575.5" height="99%" rx="4.5" fill="#1a1b27" stroke="#e4e2e2"/>
-    <text x="25" y="45" class="text">Something went wrong!</text>
-    <text data-testid="message" x="25" y="55" class="text small">
-      <tspan x="25" dy="18">Downtime due to GitHub API rate limiting</tspan>
-      <tspan x="25" dy="18" class="gray">You can deploy own instance or wait until public will be no longer limited</tspan>
-    </text>
-    </svg>
-  
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="170" viewBox="0 0 420 170" role="img" aria-label="Lenguajes mas usados"><rect width="420" height="170" rx="10" fill="#1a1b27"/><text x="25" y="35" font-family="Segoe UI, Ubuntu, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#70a5fd">Lenguajes mas usados</text><rect x="25.0" y="52" width="337.8" height="10" fill="#00B4AB"/><rect x="362.8" y="52" width="10.1" height="10" fill="#b07219"/><rect x="373.0" y="52" width="9.0" height="10" fill="#3572A5"/><rect x="382.0" y="52" width="7.9" height="10" fill="#A97BFF"/><rect x="389.9" y="52" width="2.9" height="10" fill="#7355dd"/><rect x="392.7" y="52" width="2.3" height="10" fill="#e34c26"/><circle cx="30" cy="86" r="5" fill="#00B4AB"/><text x="41" y="90" font-family="Segoe UI, Ubuntu, Helvetica, Arial, sans-serif" font-size="12" fill="#38bdae">Dart 91.3%</text><circle cx="220" cy="86" r="5" fill="#b07219"/><text x="231" y="90" font-family="Segoe UI, Ubuntu, Helvetica, Arial, sans-serif" font-size="12" fill="#38bdae">Java 2.7%</text><circle cx="30" cy="110" r="5" fill="#3572A5"/><text x="41" y="114" font-family="Segoe UI, Ubuntu, Helvetica, Arial, sans-serif" font-size="12" fill="#38bdae">Python 2.4%</text><circle cx="220" cy="110" r="5" fill="#A97BFF"/><text x="231" y="114" font-family="Segoe UI, Ubuntu, Helvetica, Arial, sans-serif" font-size="12" fill="#38bdae">Kotlin 2.1%</text><circle cx="30" cy="134" r="5" fill="#7355dd"/><text x="41" y="138" font-family="Segoe UI, Ubuntu, Helvetica, Arial, sans-serif" font-size="12" fill="#38bdae">C# 0.8%</text><circle cx="220" cy="134" r="5" fill="#e34c26"/><text x="231" y="138" font-family="Segoe UI, Ubuntu, Helvetica, Arial, sans-serif" font-size="12" fill="#38bdae">HTML 0.6%</text></svg>
