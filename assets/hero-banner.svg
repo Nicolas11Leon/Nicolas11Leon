@@ -1,0 +1,98 @@
+<svg width="850" height="190" viewBox="0 0 850 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="850" y2="190" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B0F19"/>
+      <stop offset="50%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#0B1120"/>
+    </linearGradient>
+    <linearGradient id="borderGrad" x1="0" y1="0" x2="850" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00F0FF" stop-opacity="0.7"/>
+      <stop offset="50%" stop-color="#2EA44F" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.7"/>
+    </linearGradient>
+    <linearGradient id="scanGrad" x1="0" y1="0" x2="0" y2="190" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00F0FF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#00F0FF" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#00F0FF" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1E293B" stroke-width="0.6" stroke-opacity="0.5"/>
+    </pattern>
+    <clipPath id="cardClip">
+      <rect x="1" y="1" width="848" height="188" rx="14"/>
+    </clipPath>
+  </defs>
+
+  <!-- Card Background -->
+  <rect x="1" y="1" width="848" height="188" rx="14" fill="url(#bgGrad)" stroke="url(#borderGrad)" stroke-width="1.5"/>
+
+  <g clip-path="url(#cardClip)">
+    <rect x="0" y="0" width="850" height="190" fill="url(#grid)"/>
+
+    <!-- Subtle Animated Scan Beam -->
+    <rect x="-220" y="0" width="220" height="190" fill="url(#scanGrad)" opacity="0.8">
+      <animate attributeName="x" values="-220;900" dur="6s" repeatCount="indefinite"/>
+    </rect>
+
+    <!-- Decorative Corner Glows -->
+    <circle cx="80" cy="30" r="95" fill="#00F0FF" opacity="0.05"/>
+    <circle cx="770" cy="160" r="110" fill="#8B5CF6" opacity="0.06"/>
+  </g>
+
+  <!-- Live Status Pill -->
+  <g transform="translate(278, 22)">
+    <rect x="0" y="0" width="294" height="24" rx="12" fill="#0F172A" stroke="#2EA44F" stroke-width="1" stroke-opacity="0.7"/>
+    <circle cx="16" cy="12" r="4" fill="#2EA44F">
+      <animate attributeName="opacity" values="1;0.3;1" dur="1.6s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="16" cy="12" r="7" fill="#2EA44F" opacity="0.25">
+      <animate attributeName="r" values="4;9;4" dur="1.6s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.35;0;0.35" dur="1.6s" repeatCount="indefinite"/>
+    </circle>
+    <text x="28" y="16" font-family="'Segoe UI', Ubuntu, Arial, sans-serif" font-size="10.5" font-weight="600" letter-spacing="0.8" fill="#A7F3D0">
+      LIVE IN APP STORE &amp; GOOGLE PLAY
+    </text>
+  </g>
+
+  <!-- Main Name -->
+  <text x="425" y="84" text-anchor="middle" font-family="'Segoe UI', Ubuntu, Arial, sans-serif" font-size="31" font-weight="800" letter-spacing="2.5" fill="#F8FAFC">
+    NICOLÁS LEÓN PARRA
+  </text>
+
+  <!-- Subtitle -->
+  <text x="425" y="109" text-anchor="middle" font-family="'Fira Code', 'JetBrains Mono', monospace" font-size="12.5" font-weight="500" letter-spacing="1.2" fill="#38BDF8">
+    SYSTEMS ENGINEER  •  MULTIPLATFORM &amp; CLOUD ARCHITECT
+  </text>
+
+  <!-- Animated Accent Divider -->
+  <line x1="250" y1="123" x2="600" y2="123" stroke="url(#borderGrad)" stroke-width="1.5" stroke-linecap="round">
+    <animate attributeName="opacity" values="0.6;1;0.6" dur="3s" repeatCount="indefinite"/>
+  </line>
+
+  <!-- 4 Pillar Badges -->
+  <g transform="translate(35, 138)">
+    <!-- Pill 1 -->
+    <rect x="0" y="0" width="186" height="30" rx="7" fill="#0F172A" stroke="#00F0FF" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="93" y="19" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#E2E8F0">
+      Flutter · Ionic · React Native
+    </text>
+
+    <!-- Pill 2 -->
+    <rect x="198" y="0" width="186" height="30" rx="7" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="291" y="19" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#E2E8F0">
+      Angular · React · TypeScript
+    </text>
+
+    <!-- Pill 3 -->
+    <rect x="396" y="0" width="186" height="30" rx="7" fill="#0F172A" stroke="#2EA44F" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="489" y="19" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#E2E8F0">
+      Node.js · .NET · Python · SQL
+    </text>
+
+    <!-- Pill 4 -->
+    <rect x="594" y="0" width="186" height="30" rx="7" fill="#0F172A" stroke="#8B5CF6" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="687" y="19" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#E2E8F0">
+      GCP · Azure · Docker · RASP
+    </text>
+  </g>
+</svg>
