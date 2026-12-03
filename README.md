@@ -1,6 +1,10 @@
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=22&pause=1000&color=00F0FF&center=true&vCenter=true&width=650&lines=Nicol%C3%A1s+Le%C3%B3n+Parra;Cross-Platform+Software+Engineer;Mobile+%26+Web+Systems+Architect;Full-Stack+%26+Cloud+Engineering" alt="Typing SVG" />
+<img src="assets/hero-banner.svg" width="100%" alt="Nicolás León Parra - Systems Engineer & Multiplatform Architect" />
+
+<br/>
+
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=19&pause=1200&color=38BDF8&center=true&vCenter=true&width=720&lines=Mobile+%26+Cross-Platform+Architect+(Flutter+%C2%B7+Ionic+%C2%B7+React+Native);Full-Stack+%26+Cloud+Engineer+(Angular+%C2%B7+.NET+%C2%B7+Node.js+%C2%B7+Azure);Open+Source+%26+Research+Author+(ceexp+on+PyPI+%C2%B7+Zenodo+DOI);ACID+Concurrency+%C2%B7+Runtime+Security+(freeRASP)+%C2%B7+CI%2FCD" alt="Typing SVG" />
 
 <br/>
 
@@ -14,13 +18,12 @@
 [![SAMO Enterprises](https://img.shields.io/badge/Organization-SAMO_Enterprises-2ea44f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/SAMOenterprises)
 [![Trama-AS](https://img.shields.io/badge/Organization-Trama--AS_(MANI)-0366d6?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Trama-AS)
 [![SR-PIZZA](https://img.shields.io/badge/Organization-SR--PIZZA-B20000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/SR-PIZZA)
+[![PyPI ceexp](https://img.shields.io/badge/PyPI-ceexp_v1.1.1-3776AB?style=for-the-badge&logo=pypi&logoColor=white)](https://pypi.org/project/ceexp/)
 
 <br/>
 
-**Systems Engineer specializing in high-performance Multiplatform Software Development (Mobile & Web), Scalable Backends, and Cloud Architecture.**<br/>
-Lead Architect and Software Engineer with commercial systems deployed on Google Play Store and Apple App Store. Focused on Clean Architecture, Domain-Driven Design (DDD), and strict transactional concurrency.
-
-<sub>Focus: Cross-Platform (Flutter · Ionic · React Native · Angular) | Enterprise Backend (.NET · Node.js · Python · PostgreSQL) | Cloud & Security (Google Cloud · Azure · CI/CD · freeRASP)</sub>
+**Systems Engineer & Software Architect building production-grade Mobile, Web, and Cloud ecosystems.**<br/>
+From **App Store & Google Play** commercial launches and **ACID-compliant** backends to **peer-indexed Python mathematical libraries**, I engineer resilient systems designed for scale, security, and 60 FPS user experiences.
 
 ---
 
@@ -28,31 +31,32 @@ Lead Architect and Software Engineer with commercial systems deployed on Google 
 
 ### Engineering Profile & Core Philosophy
 
+<div align="center">
+  <img src="assets/architecture-pulse.svg" width="100%" alt="Engineering Architecture Pillars" />
+</div>
+
+<br/>
+
 ```dart
 class SystemsArchitect {
   final String name = 'Nicolás León Parra';
-  final String primaryOrientation = 'Cross-Platform Engineering (Mobile & Web)';
-  final String academicBackground = 'B.S. in Systems Engineering @ Pontificia Universidad Javeriana';
-  final String specialization = 'Artificial Intelligence & Data Science Emphasis';
+  final String degree = 'B.S. in Systems Engineering @ Pontificia Universidad Javeriana';
+  final String focus = 'AI & Data Science | Multiplatform & Cloud Architecture';
 
-  final List<String> architecturalPrinciples = [
-    'Clean Architecture & Domain-Driven Design (DDD)',
-    'Single-source Multiplatform clients with reactive state management (BLoC)',
-    'ACID transactional concurrency and race condition mitigation',
-    'Defense-in-depth: Runtime Mobile Security (freeRASP) and Multi-tenant RLS',
-    'Automated Quality Governance (SonarQube, GitFlow, DoR & DoD, CI/CD)',
-  ];
+  final Map<String, List<String>> coreCapabilities = {
+    'mobile_and_native': ['Flutter (BLoC / Clean Arch)', 'Ionic & Capacitor', 'React Native', 'Swift', 'Kotlin'],
+    'web_and_frontend': ['Angular 15+ (RxJS / Signals)', 'React 18', 'TypeScript', 'Vite / Astro', 'REST & SOAP'],
+    'backend_and_data': ['.NET Core', 'Node.js / Express', 'Python', 'Java', 'Rust', 'PostgreSQL (PL/pgSQL & RLS)'],
+    'cloud_and_security': ['Google Cloud (Cybersecurity & Data)', 'Microsoft Azure', 'Docker', 'freeRASP', 'CI/CD'],
+  };
 
-  Map<String, dynamic> activeProductionWorkloads() {
-    return {
-      'flagship_ecosystem': 'S.A.M.O Match (Commercial Sports Management & Booking)',
-      'deployments': ['Google Play Store', 'Apple App Store', 'Web Platform'],
-      'multiplatform_suites': ['MANI Ecosystem (Flutter Web & Mobile)', 'Tunner (Acoustic Pitch Engine)'],
-      'backend_architectures': ['MANI (.NET, Node.js, Java, API Gateway)', 'Sr. Pizza Omnichannel Platform'],
-      'open_source_research': 'ceexp (PyPI Package & Zenodo DOI — Copeland–Erdős Expansions)',
-      'quality_standards': '1,400+ automated unit, widget, and integration tests with zero blocking defects',
-    };
-  }
+  Map<String, dynamic> productionAndResearch() => {
+    'flagship_live_app': 'S.A.M.O Match — Live on App Store & Google Play (99.8% uptime)',
+    'enterprise_systems': ['MANI (.NET / Node.js / Java + API Gateway)', 'Apolo Group (Angular + Azure)', 'Sr. Pizza (RN + WebSockets)'],
+    'open_source_pypi': 'ceexp (copeland-erdos-expansions) — Interval-certified math library & Zenodo DOI',
+    'acoustic_dsp': 'Tunner — Real-time 60 FPS mobile pitch detection engine in Flutter/Dart',
+    'quality_gate': '1,400+ automated tests · SonarQube · GitFlow · DoR/DoD',
+  };
 }
 ```
 
