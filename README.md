@@ -4,7 +4,7 @@
 
 <br/>
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=19&pause=1200&color=38BDF8&center=true&vCenter=true&width=720&lines=Mobile+%26+Cross-Platform+Architect+(Flutter+%C2%B7+Ionic+%C2%B7+React+Native);Full-Stack+%26+Cloud+Engineer+(Angular+%C2%B7+.NET+%C2%B7+Node.js+%C2%B7+Azure);Open+Source+%26+Research+Author+(ceexp+on+PyPI+%C2%B7+Zenodo+DOI);ACID+Concurrency+%C2%B7+Runtime+Security+(freeRASP)+%C2%B7+CI%2FCD" alt="Typing SVG" />
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=18&pause=1200&color=38BDF8&center=true&vCenter=true&width=820&lines=Mobile+%26+Cross-Platform+Architect+(Flutter+%C2%B7+React+Native);Full-Stack+%26+Python+Engineer+(JS%2FTS+%C2%B7+Node.js+%C2%B7+.NET+%C2%B7+Cloud);Open+Source+%26+Math+Research+Author+(ceexp+on+PyPI+%C2%B7+Zenodo+DOI);ACID+Concurrency+%C2%B7+Runtime+Security+(freeRASP)+%C2%B7+CI%2FCD" alt="Typing SVG" />
 
 <br/>
 
@@ -44,9 +44,9 @@ class SystemsArchitect {
   final String focus = 'AI & Data Science | Multiplatform & Cloud Architecture';
 
   final Map<String, List<String>> coreCapabilities = {
-    'mobile_and_native': ['Flutter (BLoC / Clean Arch)', 'Ionic & Capacitor', 'React Native', 'Swift', 'Kotlin'],
-    'web_and_frontend': ['Angular 15+ (RxJS / Signals)', 'React 18', 'TypeScript', 'Vite / Astro', 'REST & SOAP'],
-    'backend_and_data': ['.NET Core', 'Node.js / Express', 'Python', 'Java', 'Rust', 'PostgreSQL (PL/pgSQL & RLS)'],
+    'mobile_and_native': ['Flutter (BLoC / Clean Arch)', 'React Native', 'Swift', 'Kotlin', 'Compose MP'],
+    'frontend_and_js': ['TypeScript / JavaScript', 'React 18', 'Angular 15+', 'Vite / Astro', 'REST & WebSockets'],
+    'backend_and_python': ['Python', 'Node.js / Express', '.NET Core', 'Java', 'Rust', 'PostgreSQL (PL/pgSQL & RLS)'],
     'cloud_and_security': ['Google Cloud (Cybersecurity & Data)', 'Microsoft Azure', 'Docker', 'freeRASP', 'CI/CD'],
   };
 
