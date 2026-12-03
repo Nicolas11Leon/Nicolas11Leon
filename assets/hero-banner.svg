@@ -74,19 +74,19 @@
     <!-- Pill 1 -->
     <rect x="0" y="0" width="186" height="30" rx="7" fill="#0F172A" stroke="#00F0FF" stroke-opacity="0.45" stroke-width="1"/>
     <text x="93" y="19" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#E2E8F0">
-      Flutter · Ionic · React Native
+      Flutter · React Native · Swift
     </text>
 
     <!-- Pill 2 -->
     <rect x="198" y="0" width="186" height="30" rx="7" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1"/>
     <text x="291" y="19" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#E2E8F0">
-      Angular · React · TypeScript
+      TypeScript · JS · React
     </text>
 
     <!-- Pill 3 -->
     <rect x="396" y="0" width="186" height="30" rx="7" fill="#0F172A" stroke="#2EA44F" stroke-opacity="0.45" stroke-width="1"/>
     <text x="489" y="19" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#E2E8F0">
-      Node.js · .NET · Python · SQL
+      Python · Node.js · .NET · SQL
     </text>
 
     <!-- Pill 4 -->

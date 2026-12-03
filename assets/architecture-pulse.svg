@@ -1,62 +1,118 @@
-<svg width="850" height="150" viewBox="0 0 850 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="850" height="156" viewBox="0 0 850 156" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="cardBg" x1="0" y1="0" x2="850" y2="150" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0D1117"/>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="850" y2="156" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B0F19"/>
       <stop offset="100%" stop-color="#111827"/>
     </linearGradient>
+    <linearGradient id="shimmer" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="topBeam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00F0FF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#00F0FF" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="outerClip">
+      <rect x="1" y="1" width="848" height="154" rx="12"/>
+    </clipPath>
+    <clipPath id="bar1Clip"><rect x="14" y="100" width="154" height="5" rx="2.5"/></clipPath>
+    <clipPath id="bar2Clip"><rect x="14" y="100" width="148" height="5" rx="2.5"/></clipPath>
+    <clipPath id="bar3Clip"><rect x="14" y="100" width="156" height="5" rx="2.5"/></clipPath>
+    <clipPath id="bar4Clip"><rect x="14" y="100" width="152" height="5" rx="2.5"/></clipPath>
   </defs>
 
-  <rect x="1" y="1" width="848" height="148" rx="12" fill="url(#cardBg)" stroke="#1E293B" stroke-width="1.2"/>
+  <!-- Outer Frame -->
+  <rect x="1" y="1" width="848" height="154" rx="12" fill="url(#cardBg)" stroke="#1E293B" stroke-width="1.2"/>
+  <g clip-path="url(#outerClip)">
+    <!-- Traveling Energy Beam along top edge -->
+    <rect x="-180" y="1" width="180" height="2" fill="url(#topBeam)">
+      <animate attributeName="x" values="-180;900" dur="4.5s" repeatCount="indefinite"/>
+    </rect>
+  </g>
 
   <!-- Card 1: Mobile & Native -->
-  <g transform="translate(18, 16)">
-    <rect x="0" y="0" width="194" height="118" rx="9" fill="#0F172A" stroke="#00F0FF" stroke-opacity="0.35" stroke-width="1"/>
-    <text x="14" y="23" font-family="'Fira Code', monospace" font-size="10" font-weight="700" fill="#00F0FF">01 // MOBILE &amp; NATIVE</text>
-    <text x="14" y="45" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#F1F5F9">Flutter · Dart · BLoC</text>
-    <text x="14" y="63" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#CBD5E1">Ionic · Capacitor · RN</text>
-    <text x="14" y="81" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#94A3B8">Swift · Kotlin · 60 FPS</text>
-    <rect x="14" y="97" width="166" height="5" rx="2.5" fill="#1E293B"/>
-    <rect x="14" y="97" width="152" height="5" rx="2.5" fill="#00F0FF">
-      <animate attributeName="width" values="0;152" dur="1.4s" fill="freeze"/>
+  <g transform="translate(18, 17)">
+    <rect x="0" y="0" width="194" height="122" rx="9" fill="#0F172A" stroke="#00F0FF" stroke-opacity="0.4" stroke-width="1">
+      <animate attributeName="stroke-opacity" values="0.28;0.7;0.28" dur="3.2s" repeatCount="indefinite"/>
     </rect>
+    <circle cx="177" cy="18" r="3.5" fill="#00F0FF">
+      <animate attributeName="opacity" values="1;0.25;1" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
+    <text x="14" y="22" font-family="'Fira Code', monospace" font-size="10" font-weight="700" fill="#00F0FF">01 // MOBILE &amp; NATIVE</text>
+    <text x="14" y="45" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="600" fill="#F8FAFC">Flutter · Dart · BLoC</text>
+    <text x="14" y="64" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#CBD5E1">React Native · Kotlin · Swift</text>
+    <text x="14" y="83" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#94A3B8">Compose MP · 60 FPS UI</text>
+    <rect x="14" y="100" width="166" height="5" rx="2.5" fill="#1E293B"/>
+    <rect x="14" y="100" width="154" height="5" rx="2.5" fill="#00F0FF"/>
+    <g clip-path="url(#bar1Clip)">
+      <rect x="-40" y="100" width="45" height="5" fill="url(#shimmer)">
+        <animate attributeName="x" values="-40;190" dur="2.4s" repeatCount="indefinite"/>
+      </rect>
+    </g>
   </g>
 
-  <!-- Card 2: Web & Frontend -->
-  <g transform="translate(224, 16)">
-    <rect x="0" y="0" width="194" height="118" rx="9" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1"/>
-    <text x="14" y="23" font-family="'Fira Code', monospace" font-size="10" font-weight="700" fill="#38BDF8">02 // WEB &amp; FRONTEND</text>
-    <text x="14" y="45" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#F1F5F9">Angular 15+ · TypeScript</text>
-    <text x="14" y="63" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#CBD5E1">React 18 · RxJS · Signals</text>
-    <text x="14" y="81" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#94A3B8">Vite · Astro · REST/SOAP</text>
-    <rect x="14" y="97" width="166" height="5" rx="2.5" fill="#1E293B"/>
-    <rect x="14" y="97" width="146" height="5" rx="2.5" fill="#38BDF8">
-      <animate attributeName="width" values="0;146" dur="1.6s" fill="freeze"/>
+  <!-- Card 2: Web & JS/TS -->
+  <g transform="translate(224, 17)">
+    <rect x="0" y="0" width="194" height="122" rx="9" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.4" stroke-width="1">
+      <animate attributeName="stroke-opacity" values="0.28;0.7;0.28" dur="3.2s" begin="0.4s" repeatCount="indefinite"/>
     </rect>
+    <circle cx="177" cy="18" r="3.5" fill="#38BDF8">
+      <animate attributeName="opacity" values="1;0.25;1" dur="1.8s" begin="0.4s" repeatCount="indefinite"/>
+    </circle>
+    <text x="14" y="22" font-family="'Fira Code', monospace" font-size="10" font-weight="700" fill="#38BDF8">02 // FRONTEND &amp; JS</text>
+    <text x="14" y="45" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="600" fill="#F8FAFC">TypeScript · JavaScript</text>
+    <text x="14" y="64" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#CBD5E1">React 18 · Angular · Vite</text>
+    <text x="14" y="83" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#94A3B8">Astro · RxJS · REST APIs</text>
+    <rect x="14" y="100" width="166" height="5" rx="2.5" fill="#1E293B"/>
+    <rect x="14" y="100" width="148" height="5" rx="2.5" fill="#38BDF8"/>
+    <g clip-path="url(#bar2Clip)">
+      <rect x="-40" y="100" width="45" height="5" fill="url(#shimmer)">
+        <animate attributeName="x" values="-40;190" dur="2.4s" begin="0.4s" repeatCount="indefinite"/>
+      </rect>
+    </g>
   </g>
 
-  <!-- Card 3: Backend & ACID Data -->
-  <g transform="translate(430, 16)">
-    <rect x="0" y="0" width="194" height="118" rx="9" fill="#0F172A" stroke="#2EA44F" stroke-opacity="0.35" stroke-width="1"/>
-    <text x="14" y="23" font-family="'Fira Code', monospace" font-size="10" font-weight="700" fill="#3FB950">03 // BACKEND &amp; ACID</text>
-    <text x="14" y="45" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#F1F5F9">Node.js · .NET · Python</text>
-    <text x="14" y="63" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#CBD5E1">Java · Rust · API Gateway</text>
-    <text x="14" y="81" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#94A3B8">PostgreSQL · PL/pgSQL · RLS</text>
-    <rect x="14" y="97" width="166" height="5" rx="2.5" fill="#1E293B"/>
-    <rect x="14" y="97" width="154" height="5" rx="2.5" fill="#3FB950">
-      <animate attributeName="width" values="0;154" dur="1.8s" fill="freeze"/>
+  <!-- Card 3: Backend & Python -->
+  <g transform="translate(430, 17)">
+    <rect x="0" y="0" width="194" height="122" rx="9" fill="#0F172A" stroke="#2EA44F" stroke-opacity="0.4" stroke-width="1">
+      <animate attributeName="stroke-opacity" values="0.28;0.7;0.28" dur="3.2s" begin="0.8s" repeatCount="indefinite"/>
     </rect>
+    <circle cx="177" cy="18" r="3.5" fill="#3FB950">
+      <animate attributeName="opacity" values="1;0.25;1" dur="1.8s" begin="0.8s" repeatCount="indefinite"/>
+    </circle>
+    <text x="14" y="22" font-family="'Fira Code', monospace" font-size="10" font-weight="700" fill="#3FB950">03 // BACKEND &amp; PYTHON</text>
+    <text x="14" y="45" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="600" fill="#F8FAFC">Python · Node.js · .NET</text>
+    <text x="14" y="64" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#CBD5E1">Java · Rust · API Gateway</text>
+    <text x="14" y="83" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#94A3B8">PostgreSQL · PL/pgSQL · RLS</text>
+    <rect x="14" y="100" width="166" height="5" rx="2.5" fill="#1E293B"/>
+    <rect x="14" y="100" width="156" height="5" rx="2.5" fill="#3FB950"/>
+    <g clip-path="url(#bar3Clip)">
+      <rect x="-40" y="100" width="45" height="5" fill="url(#shimmer)">
+        <animate attributeName="x" values="-40;190" dur="2.4s" begin="0.8s" repeatCount="indefinite"/>
+      </rect>
+    </g>
   </g>
 
-  <!-- Card 4: Cloud, Sec & Research -->
-  <g transform="translate(636, 16)">
-    <rect x="0" y="0" width="194" height="118" rx="9" fill="#0F172A" stroke="#8B5CF6" stroke-opacity="0.35" stroke-width="1"/>
-    <text x="14" y="23" font-family="'Fira Code', monospace" font-size="10" font-weight="700" fill="#A78BFA">04 // CLOUD &amp; RESEARCH</text>
-    <text x="14" y="45" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#F1F5F9">GCP · Microsoft Azure</text>
-    <text x="14" y="63" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#CBD5E1">Docker · CI/CD · freeRASP</text>
-    <text x="14" y="81" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#94A3B8">ceexp (PyPI) · Zenodo DOI</text>
-    <rect x="14" y="97" width="166" height="5" rx="2.5" fill="#1E293B"/>
-    <rect x="14" y="97" width="150" height="5" rx="2.5" fill="#A78BFA">
-      <animate attributeName="width" values="0;150" dur="2.0s" fill="freeze"/>
+  <!-- Card 4: Cloud, Security & Research -->
+  <g transform="translate(636, 17)">
+    <rect x="0" y="0" width="194" height="122" rx="9" fill="#0F172A" stroke="#8B5CF6" stroke-opacity="0.4" stroke-width="1">
+      <animate attributeName="stroke-opacity" values="0.28;0.7;0.28" dur="3.2s" begin="1.2s" repeatCount="indefinite"/>
     </rect>
+    <circle cx="177" cy="18" r="3.5" fill="#A78BFA">
+      <animate attributeName="opacity" values="1;0.25;1" dur="1.8s" begin="1.2s" repeatCount="indefinite"/>
+    </circle>
+    <text x="14" y="22" font-family="'Fira Code', monospace" font-size="10" font-weight="700" fill="#A78BFA">04 // CLOUD &amp; RESEARCH</text>
+    <text x="14" y="45" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="600" fill="#F8FAFC">GCP · Microsoft Azure</text>
+    <text x="14" y="64" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#CBD5E1">Docker · CI/CD · freeRASP</text>
+    <text x="14" y="83" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#94A3B8">ceexp (PyPI) · Zenodo DOI</text>
+    <rect x="14" y="100" width="166" height="5" rx="2.5" fill="#1E293B"/>
+    <rect x="14" y="100" width="152" height="5" rx="2.5" fill="#A78BFA"/>
+    <g clip-path="url(#bar4Clip)">
+      <rect x="-40" y="100" width="45" height="5" fill="url(#shimmer)">
+        <animate attributeName="x" values="-40;190" dur="2.4s" begin="1.2s" repeatCount="indefinite"/>
+      </rect>
+    </g>
   </g>
 </svg>
