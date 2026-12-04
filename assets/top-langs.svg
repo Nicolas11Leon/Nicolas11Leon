@@ -130,7 +130,7 @@
     data-testid="lang-progress"
     x="0.00"
     y="0"
-    width="329.35"
+    width="329.36"
     height="8"
     fill="#00B4AB"
   />
@@ -138,9 +138,9 @@
   <rect
     mask="url(#rect-mask)"
     data-testid="lang-progress"
-    x="329.35"
+    x="329.36"
     y="0"
-    width="15.59"
+    width="15.57"
     height="8"
     fill="#3572A5"
   />
@@ -150,7 +150,7 @@
     data-testid="lang-progress"
     x="344.94"
     y="0"
-    width="8.21"
+    width="8.23"
     height="8"
     fill="#555555"
   />
@@ -158,9 +158,9 @@
   <rect
     mask="url(#rect-mask)"
     data-testid="lang-progress"
-    x="353.15"
+    x="353.17"
     y="0"
-    width="6.72"
+    width="6.71"
     height="8"
     fill="#b07219"
   />
@@ -168,7 +168,7 @@
   <rect
     mask="url(#rect-mask)"
     data-testid="lang-progress"
-    x="359.87"
+    x="359.88"
     y="0"
     width="5.23"
     height="8"
@@ -190,7 +190,7 @@
     <g class="stagger" style="animation-delay: 450ms">
 <circle cx="5" cy="6" r="5" fill="#00B4AB" />
 <text data-testid="lang-name" x="15" y="10" class='lang-name'>
-  Dart 89.01%
+  Dart 89.02%
 </text>
     </g>
   </g><g transform="translate(0, 25)">
@@ -211,7 +211,7 @@
     <g class="stagger" style="animation-delay: 900ms">
 <circle cx="5" cy="6" r="5" fill="#b07219" />
 <text data-testid="lang-name" x="15" y="10" class='lang-name'>
-  Java 1.82%
+  Java 1.81%
 </text>
     </g>
   </g><g transform="translate(0, 25)">
