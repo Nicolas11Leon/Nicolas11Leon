@@ -130,7 +130,7 @@
     data-testid="lang-progress"
     x="0.00"
     y="0"
-    width="246.28"
+    width="246.06"
     height="8"
     fill="#00B4AB"
   />
@@ -138,9 +138,9 @@
   <rect
     mask="url(#rect-mask)"
     data-testid="lang-progress"
-    x="246.28"
+    x="246.06"
     y="0"
-    width="53.41"
+    width="53.43"
     height="8"
     fill="#3572A5"
   />
@@ -148,9 +148,9 @@
   <rect
     mask="url(#rect-mask)"
     data-testid="lang-progress"
-    x="299.69"
+    x="299.49"
     y="0"
-    width="29.36"
+    width="29.33"
     height="8"
     fill="#dea584"
   />
@@ -158,9 +158,9 @@
   <rect
     mask="url(#rect-mask)"
     data-testid="lang-progress"
-    x="329.05"
+    x="328.82"
     y="0"
-    width="25.74"
+    width="25.98"
     height="8"
     fill="#3D6117"
   />
@@ -168,9 +168,9 @@
   <rect
     mask="url(#rect-mask)"
     data-testid="lang-progress"
-    x="354.79"
+    x="354.80"
     y="0"
-    width="11.37"
+    width="11.36"
     height="8"
     fill="#555555"
   />
@@ -190,7 +190,7 @@
     <g class="stagger" style="animation-delay: 450ms">
 <circle cx="5" cy="6" r="5" fill="#00B4AB" />
 <text data-testid="lang-name" x="15" y="10" class='lang-name'>
-  Dart 66.56%
+  Dart 66.50%
 </text>
     </g>
   </g><g transform="translate(0, 25)">
@@ -204,14 +204,14 @@
     <g class="stagger" style="animation-delay: 750ms">
 <circle cx="5" cy="6" r="5" fill="#dea584" />
 <text data-testid="lang-name" x="15" y="10" class='lang-name'>
-  Rust 7.94%
+  Rust 7.93%
 </text>
     </g>
   </g></g><g transform="translate(150, 0)"><g transform="translate(0, 0)">
     <g class="stagger" style="animation-delay: 900ms">
 <circle cx="5" cy="6" r="5" fill="#3D6117" />
 <text data-testid="lang-name" x="15" y="10" class='lang-name'>
-  TeX 6.96%
+  TeX 7.02%
 </text>
     </g>
   </g><g transform="translate(0, 25)">
