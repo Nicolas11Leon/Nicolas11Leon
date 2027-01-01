@@ -130,7 +130,7 @@
     data-testid="lang-progress"
     x="0.00"
     y="0"
-    width="198.82"
+    width="198.60"
     height="8"
     fill="#00B4AB"
   />
@@ -138,9 +138,9 @@
   <rect
     mask="url(#rect-mask)"
     data-testid="lang-progress"
-    x="198.82"
+    x="198.60"
     y="0"
-    width="65.17"
+    width="65.10"
     height="8"
     fill="#3572A5"
   />
@@ -148,9 +148,9 @@
   <rect
     mask="url(#rect-mask)"
     data-testid="lang-progress"
-    x="264.00"
+    x="263.71"
     y="0"
-    width="39.88"
+    width="40.24"
     height="8"
     fill="#e34c26"
   />
@@ -158,9 +158,9 @@
   <rect
     mask="url(#rect-mask)"
     data-testid="lang-progress"
-    x="303.87"
+    x="303.95"
     y="0"
-    width="30.09"
+    width="30.06"
     height="8"
     fill="#dea584"
   />
@@ -168,9 +168,9 @@
   <rect
     mask="url(#rect-mask)"
     data-testid="lang-progress"
-    x="333.97"
+    x="334.01"
     y="0"
-    width="26.85"
+    width="26.82"
     height="8"
     fill="#3D6117"
   />
@@ -178,9 +178,9 @@
   <rect
     mask="url(#rect-mask)"
     data-testid="lang-progress"
-    x="360.82"
+    x="360.83"
     y="0"
-    width="9.18"
+    width="9.17"
     height="8"
     fill="#555555"
   />
@@ -190,35 +190,35 @@
     <g class="stagger" style="animation-delay: 450ms">
 <circle cx="5" cy="6" r="5" fill="#00B4AB" />
 <text data-testid="lang-name" x="15" y="10" class='lang-name'>
-  Dart 53.74%
+  Dart 53.68%
 </text>
     </g>
   </g><g transform="translate(0, 25)">
     <g class="stagger" style="animation-delay: 600ms">
 <circle cx="5" cy="6" r="5" fill="#3572A5" />
 <text data-testid="lang-name" x="15" y="10" class='lang-name'>
-  Python 17.61%
+  Python 17.60%
 </text>
     </g>
   </g><g transform="translate(0, 50)">
     <g class="stagger" style="animation-delay: 750ms">
 <circle cx="5" cy="6" r="5" fill="#e34c26" />
 <text data-testid="lang-name" x="15" y="10" class='lang-name'>
-  HTML 10.78%
+  HTML 10.88%
 </text>
     </g>
   </g></g><g transform="translate(150, 0)"><g transform="translate(0, 0)">
     <g class="stagger" style="animation-delay: 900ms">
 <circle cx="5" cy="6" r="5" fill="#dea584" />
 <text data-testid="lang-name" x="15" y="10" class='lang-name'>
-  Rust 8.13%
+  Rust 8.12%
 </text>
     </g>
   </g><g transform="translate(0, 25)">
     <g class="stagger" style="animation-delay: 1050ms">
 <circle cx="5" cy="6" r="5" fill="#3D6117" />
 <text data-testid="lang-name" x="15" y="10" class='lang-name'>
-  TeX 7.26%
+  TeX 7.25%
 </text>
     </g>
   </g><g transform="translate(0, 50)">
