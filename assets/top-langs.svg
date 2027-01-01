@@ -148,9 +148,9 @@
   <rect
     mask="url(#rect-mask)"
     data-testid="lang-progress"
-    x="263.99"
+    x="264.00"
     y="0"
-    width="39.89"
+    width="39.88"
     height="8"
     fill="#e34c26"
   />
@@ -158,7 +158,7 @@
   <rect
     mask="url(#rect-mask)"
     data-testid="lang-progress"
-    x="303.88"
+    x="303.87"
     y="0"
     width="30.09"
     height="8"
@@ -190,7 +190,7 @@
     <g class="stagger" style="animation-delay: 450ms">
 <circle cx="5" cy="6" r="5" fill="#00B4AB" />
 <text data-testid="lang-name" x="15" y="10" class='lang-name'>
-  Dart 53.73%
+  Dart 53.74%
 </text>
     </g>
   </g><g transform="translate(0, 25)">
