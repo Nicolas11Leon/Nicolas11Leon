@@ -10,6 +10,7 @@
 
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0004--0498--426X-A6CE39?style=for-the-badge&logo=orcid&logoColor=white)](https://orcid.org/0009-0004-0498-426X)
 [![Academic Page](https://img.shields.io/badge/Research-nicolas11leon.github.io-1E3A8A?style=for-the-badge&logo=googlescholar&logoColor=white)](https://nicolas11leon.github.io)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/nicol%C3%A1s-le%C3%B3n-parra-2861a3244)
 [![Website](https://img.shields.io/badge/Portfolio-00F0FF?style=for-the-badge&logo=google-chrome&logoColor=black)](https://samoenterprises.site)
 [![Email](https://img.shields.io/badge/Contact-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:leonparranicolas@gmail.com)
 [![GitHub](https://img.shields.io/badge/GitHub-Nicolas11Leon-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Nicolas11Leon)
@@ -136,6 +137,7 @@ class SystemsArchitect {
 [![Research](https://img.shields.io/badge/Research-nicolas11leon.github.io-1E3A8A?style=for-the-badge&logo=googlescholar&logoColor=white)](https://nicolas11leon.github.io)
 [![Email](https://img.shields.io/badge/Email-leonparranicolas%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:leonparranicolas@gmail.com)
 [![Portfolio](https://img.shields.io/badge/Portfolio-samoenterprises.site-00F0FF?style=for-the-badge&logo=google-chrome&logoColor=black)](https://samoenterprises.site)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/nicol%C3%A1s-le%C3%B3n-parra-2861a3244)
 
 <br/>
 
