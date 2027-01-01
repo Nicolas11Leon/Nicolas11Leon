@@ -8,7 +8,8 @@
 
 <br/>
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0004--0498--426X-A6CE39?style=for-the-badge&logo=orcid&logoColor=white)](https://orcid.org/0009-0004-0498-426X)
+[![Academic Page](https://img.shields.io/badge/Research-nicolas11leon.github.io-1E3A8A?style=for-the-badge&logo=googlescholar&logoColor=white)](https://nicolas11leon.github.io)
 [![Website](https://img.shields.io/badge/Portfolio-00F0FF?style=for-the-badge&logo=google-chrome&logoColor=black)](https://samoenterprises.site)
 [![Email](https://img.shields.io/badge/Contact-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:leonparranicolas@gmail.com)
 [![GitHub](https://img.shields.io/badge/GitHub-Nicolas11Leon-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Nicolas11Leon)
@@ -18,7 +19,8 @@
 [![SAMO Enterprises](https://img.shields.io/badge/Organization-SAMO_Enterprises-2ea44f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/SAMOenterprises)
 [![Trama-AS](https://img.shields.io/badge/Organization-Trama--AS_(MANI)-0366d6?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Trama-AS)
 [![SR-PIZZA](https://img.shields.io/badge/Organization-SR--PIZZA-B20000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/SR-PIZZA)
-[![PyPI ceexp](https://img.shields.io/badge/PyPI-ceexp_v1.1.1-3776AB?style=for-the-badge&logo=pypi&logoColor=white)](https://pypi.org/project/ceexp/)
+[![PyPI ceexp](https://img.shields.io/badge/PyPI-ceexp_v4.2.1-3776AB?style=for-the-badge&logo=pypi&logoColor=white)](https://pypi.org/project/ceexp/)
+[![Lean 4 CI](https://img.shields.io/badge/Lean_4-35%2F35_Proved-7C3AED?style=for-the-badge)](https://github.com/Nicolas11Leon/nicolian-theory-lean)
 
 <br/>
 
@@ -53,7 +55,12 @@ class SystemsArchitect {
   Map<String, dynamic> productionAndResearch() => {
     'flagship_live_app': 'S.A.M.O Match — Live on App Store & Google Play (99.8% uptime)',
     'enterprise_systems': ['MANI (.NET / Node.js / Java / React + API Gateway)', 'Apolo Group (Angular + Azure)', 'Sr. Pizza (RN + WebSockets)'],
-    'open_source_research': ['ceexp (PyPI v1.1.1 & Zenodo DOI)', 'nico-leon-prime-sequences (OEIS A402968 & A402969 · C++/Python 10¹²)'],
+    'open_source_research': [
+      'ceexp v4.2.1 (Python/Rust · PyPI & Zenodo DOI 10.5281/zenodo.24693622)',
+      'nicolian-theory-lean (Lean 4 · 35/35 kernel-audited theorems in CI)',
+      'd-Dimensional Knight Balls in Z^d (Zenodo DOI 10.5281/zenodo.25802375)',
+      'OEIS A403095 (Engel expansion of the Copeland-Erdos constant)',
+    ],
     'mobile_apps': ['Party (Kotlin Jetpack Compose)', 'Tunner (16+ ★ · Real-time 60 FPS DSP in Flutter/Dart)'],
     'quality_gate': '1,400+ automated tests · SonarQube · GitFlow · DoR/DoD',
   };
@@ -86,8 +93,9 @@ class SystemsArchitect {
 | **[S.A.M.O Match](https://github.com/SAMOenterprises/samo-ecosystem-showcase)**<br/><sub>[samoenterprises.site](https://samoenterprises.site) &bull; [SAMO Enterprises](https://github.com/SAMOenterprises)</sub> | **Commercial Sports Ecosystem**<br/>`Flutter` `BLoC` `PostgreSQL` `Supabase` `freeRASP` | Commercially deployed on **Google Play Store** and **Apple App Store**. Multi-tenant club ERP/POS with real-time cash reconciliation, atomic PL/pgSQL procedures preventing race conditions, dynamic ELO ranking engine, bracket seeding for tournaments, signed payment webhooks, and 1,400+ automated tests. |
 | **[MANI Ecosystem](https://github.com/Trama-AS)**<br/><sub>[Trama-AS Organization](https://github.com/Trama-AS)</sub> | **End-to-End Enterprise Architecture**<br/>`Flutter` `React` `Node.js` `.NET` `Java` `API Gateway` | Multi-tenant service operations platform managing client-ally lifecycles. Architected across decoupled services:<br/>&bull; **[MANI-Flutter](https://github.com/Trama-AS/MANI-Flutter):** Multiplatform client (Web & Mobile) with Clean Architecture and BLoC.<br/>&bull; **[MANI-Landing](https://github.com/Trama-AS/MANI-Landing):** Official corporate landing portal built with React + Vite.<br/>&bull; **[MANI-Node](https://github.com/Trama-AS/MANI-Node):** High-throughput REST API and event coordination in Node.js.<br/>&bull; **[MANI-.NET](https://github.com/Trama-AS/MANI-.NET):** Enterprise domain service and transactional persistence in C# / .NET.<br/>&bull; **[MANI-Java](https://github.com/Trama-AS/MANI-Java):** Robust data processing and backend worker services.<br/>&bull; **[MANI-APIGateway](https://github.com/Trama-AS/MANI-APIGateway):** Centralized ingress routing and authentication enforcement. |
 | **[Sr. Pizza Operations Showcase](https://github.com/SR-PIZZA/sr-pizza-showcase)**<br/><sub>[SR-PIZZA Organization](https://github.com/SR-PIZZA)</sub> | **Real-Time Delivery Logistics & Dispatch**<br/>`React Native` `Node.js` `Express` `PostgreSQL` `WebSockets` | Production-grade omnichannel restaurant operations and street-level dispatch platform. Features real-time kitchen order ticketing (KDS), automated delivery driver allocation via low-latency WebSockets (<50ms), secure JWT RBAC authentication, and normalized PostgreSQL schemas with 89 E2E use cases verified. |
-| **[copeland-erdos-expansions (`ceexp`)](https://github.com/Nicolas11Leon/copeland-erdos-expansions)**<br/><sub>[PyPI Package](https://pypi.org/project/ceexp/) &bull; [Zenodo DOI](https://doi.org/10.5281/zenodo.24693622)</sub> | **Mathematical Research & Python Library**<br/>`Python 3.11+` `PyPI` `gmpy2` `Interval Arithmetic` | Zero-dependency Python library (`pip install ceexp`, v1.1.1) and Zenodo-indexed research for interval-certified computations on classical unit-fraction expansions of the Copeland–Erdős constant (**2,136 proved Engel terms**, **2,155 Pierce terms**, **20 greedy Egyptian terms**, and perturbation theorems), featuring optional 8x `gmpy2` acceleration, 103 unit tests, and automated CI. |
-| **[nico-leon-prime-sequences](https://github.com/Nicolas11Leon/nico-leon-prime-sequences)**<br/><sub>[OEIS A402968](https://oeis.org/A402968) &bull; [OEIS A402969](https://oeis.org/A402969) &bull; [Zenodo DOI](https://doi.org/10.5281/zenodo.24675479)</sub> | **Experimental Number Theory**<br/>`C++` `Python` `CRT Hypercubes` `OEIS` | Formalizes two original integer sequences published in the **OEIS (A402968, A402969)** derived from the Copeland–Erdős constant, paired with reproducible C++ & Python experiments on modular CRT hypercubes and prime gap statistics up to **$N = 10^{12}$** (37.6B+ primes). |
+| **[copeland-erdos-expansions (`ceexp`)](https://github.com/Nicolas11Leon/copeland-erdos-expansions)**<br/><sub>[PyPI Package](https://pypi.org/project/ceexp/) &bull; [Zenodo DOI](https://doi.org/10.5281/zenodo.24693622) &bull; [OEIS A403095](https://oeis.org/A403095)</sub> | **Computational Number Theory Engine**<br/>`Rust` `Python 3.11+` `PyO3` `gmpy2` `Interval Arithmetic` | High-precision Rust + Python library (`pip install ceexp`, v4.2.1) and 25+ Zenodo-indexed preprints for interval-certified unit-fraction expansions (Engel, Pierce, Lüroth, greedy Egyptian, continued fractions) and bounded-precision irreducibles, verified across 43 CI jobs (Miri, fuzzing, WASM, multi-ISA x86/ARM64) and 1,100+ automated tests. |
+| **[nicolian-theory-lean](https://github.com/Nicolas11Leon/nicolian-theory-lean)**<br/><sub>[Paper C DOI](https://doi.org/10.5281/zenodo.25802375) &bull; [ORCID](https://orcid.org/0009-0004-0498-426X)</sub> | **Formal Verification & Combinatorics**<br/>`Lean 4` `Mathlib` `Combinatorics` `Lattice Polytopes` | Machine-checked Lean 4 (`v4.37.1`) formalization of **35 proved theorems** (zero `sorry`, standard Lean axioms only, audited automatically in GitHub Actions CI), including the universal $d$-dimensional knight ball, distance, period-1 polynomial, and volume-maximum ($d = 6$) theorems in $\mathbb{Z}^d$ for all $d \ge 3$ ([`10.5281/zenodo.25802375`](https://doi.org/10.5281/zenodo.25802375)). |
+| **[nico-leon-prime-sequences](https://github.com/Nicolas11Leon/nico-leon-prime-sequences)**<br/><sub>[OEIS A403095](https://oeis.org/A403095) &bull; [Zenodo DOI](https://doi.org/10.5281/zenodo.24675479)</sub> | **Experimental Number Theory**<br/>`C++` `Python` `CRT Hypercubes` `OEIS` | Reproducible C++ & Python experiments on concatenation-normal constants, modular CRT hypercubes, and prime gap statistics up to **$N = 10^{12}$** (37.6B+ primes), companion to **OEIS A403095** (*Engel expansion of the Copeland–Erdős constant*). |
 | **[Tunner](https://github.com/Nicolas11Leon/Tunner)** | **Acoustic Pitch Engine & Music Platform**<br/>`Flutter` `Dart` `Digital Signal Processing` | High-precision open-source musical pitch detection engine (**16+ ★**), multi-instrument/vocal tuner, and interactive sheet music transcription platform designed for real-time low-latency mobile audio processing at 60 FPS. |
 | **[Party](https://github.com/Nicolas11Leon/Party)** | **Native Android Social Marketplace**<br/>`Kotlin 2.0` `Jetpack Compose` `Material 3` `MVVM` | Native Android event discovery marketplace with QR code access validation, decoupled navigation, smart reservation wallet, and reactive `StateFlow` ViewModels. |
 | **Airdrift (Indie Game)** | **Physics Simulation & Performance Tuning**<br/>`Unity 3D` `C#` `Blender 3D` | Lead Developer for indie racing video game. Engineered vehicle physics algorithms, responsive menus, performance profiling at 60 FPS, and custom 3D asset modeling in Blender. |
@@ -124,9 +132,10 @@ class SystemsArchitect {
 
 <div align="center">
 
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0004--0498--426X-A6CE39?style=for-the-badge&logo=orcid&logoColor=white)](https://orcid.org/0009-0004-0498-426X)
+[![Research](https://img.shields.io/badge/Research-nicolas11leon.github.io-1E3A8A?style=for-the-badge&logo=googlescholar&logoColor=white)](https://nicolas11leon.github.io)
 [![Email](https://img.shields.io/badge/Email-leonparranicolas%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:leonparranicolas@gmail.com)
 [![Portfolio](https://img.shields.io/badge/Portfolio-samoenterprises.site-00F0FF?style=for-the-badge&logo=google-chrome&logoColor=black)](https://samoenterprises.site)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Profile-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com)
 
 <br/>
 
